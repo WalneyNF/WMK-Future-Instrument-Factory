@@ -2,11 +2,11 @@
 
 # WMK Future Instrument Factory
 
-![Versão](https://img.shields.io/badge/versão-0.2.0-0891b2) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20Windows-blue)
+![Versão](https://img.shields.io/badge/versão-1.0.0-0891b2) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20Windows-blue)
 
 Fábrica experimental de instrumentos musicais do futuro. Une teoria musical, síntese sonora polifônica, treinamento de ritmo e composição assistida por inteligência artificial.
 
-> **Estado da publicação:** a versão 0.2.0 foi distribuída como pacote ZIP de testes. A publicação integral do código neste repositório ainda está pendente.
+> **Estado da publicação:** a versão experimental 1.0.0 foi empacotada para testes locais. O código integral do ZIP ainda não está publicado neste repositório.
 
 ## Instrumentos
 
@@ -103,3 +103,14 @@ A versão de testes ainda necessita de validação em Windows real e de comunica
 
 Projeto original distribuído sob licença MIT. O código do Friday Night Funkin' é referência técnica de arquitetura rítmica; eventuais componentes derivados devem preservar suas respectivas licenças.
 
+
+## Versão experimental 1.0.0
+
+- Neural Orchestra: melodia, harmonia, baixo e ritmo em faixas independentes.
+- Geração sequencial com NEXUS, HARMONIX, ORION e PULSE usando o provedor ativo.
+- Seis presets procedurais offline, volume, solo, mute, edição JSON por faixa e botão Limpar palco.
+- Exportação JSON para o Music Studio; agendamento multifaixa Web Audio.
+- Preserve o arquivo `.env` privado; o ZIP inclui apenas `.env.example`.
+- Consulte [ideias de composição](docs/PRESETS.md).
+
+Testes locais: validação dos seis presets, rejeição de notas inválidas e sintaxe. Chamadas reais aos provedores e áudio no navegador ainda precisam de testes. Integrações com outros forks são propostas.
