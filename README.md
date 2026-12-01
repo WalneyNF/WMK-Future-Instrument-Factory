@@ -1,116 +1,72 @@
-<p align="center"><img src="assets/logo.svg" alt="WMK Future Instrument Factory" width="800"></p>
+# WMK Future Instrument Factory 1.1.0 — Experimental
 
-# WMK Future Instrument Factory
+![WMK Future Instrument Factory](assets/logo.svg)
 
-![Versão](https://img.shields.io/badge/versão-1.0.0-0891b2) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20Windows-blue)
+Fábrica experimental de instrumentos musicais do futuro, com seis geometrias SVG, síntese polifônica, acordes, sustentação, gravação de eventos e academia básica. A versão 0.2.1 acrescenta provedores e agentes de IA e um editor de composições.
 
-Fábrica experimental de instrumentos musicais do futuro. Une teoria musical, síntese sonora polifônica, treinamento de ritmo e composição assistida por inteligência artificial.
+## Instalação no Windows
 
-> **Estado da publicação:** a versão experimental 1.0.0 foi empacotada para testes locais. O código integral do ZIP ainda não está publicado neste repositório.
-
-## Instrumentos
-
-| Instrumento | Conceito |
-|---|---|
-| Quantum Ring Q7 | Anéis quânticos |
-| Neural String X900 | Cordas de plasma |
-| Pulse Matrix P12 | Células hexagonais |
-| Orbital Harmony H8 | Esferas orbitais |
-| Synapse Dual S16 | Painéis duplos |
-| Prism Resonator R9 | Cristais prismáticos |
-
-Todos utilizam frequências musicais reais, com suporte a notas simultâneas, acordes e sustentação.
-
-## Novidades da versão 0.2.0
-
-- CRUD de provedores Ollama e Groq, com seleção global do provedor ativo.
-- CRUD de agentes com avatares configuráveis e prompts de sistema.
-- Editor musical com Piano Roll visual, tabela de notas e JSON.
-- Composição por linguagem natural, validação de eventos e reprodução.
-- Exportação de composições em JSON.
-- Editor de timbres, envelope ADSR e osciloscópio.
-- Inicializador Windows `Iniciar-Servidor.bat` no pacote atualizado.
-
-## Instalação e testes no Windows
-
-1. Extraia o pacote ZIP 0.2.0 com BAT.
-2. Instale Python 3.10 ou superior.
-3. Execute `Iniciar-Servidor.bat` na pasta do projeto.
-4. Acesse http://127.0.0.1:8765.
-5. Para encerrar, pressione Ctrl+C no terminal.
-
-Alternativamente, execute `python server.py` no PowerShell dentro da pasta extraída.
-
-### Ollama
-
-Execute `ollama list` para consultar os modelos instalados. Na aplicação, cadastre o modelo desejado (por exemplo, qwen3:1.7b), ative o provedor local e teste a conexão.
-
-### Groq
-
-No PowerShell, execute:
+Extraia o ZIP. Abra o PowerShell na pasta extraída e execute:
 
 ```powershell
-$env:GROQ_API_KEY = Read-Host "Chave Groq"
 python server.py
 ```
 
-Selecione Groq na interface e teste a conexão. Nunca publique sua chave no GitHub.
+Abra http://127.0.0.1:8765 no Chrome ou Edge. Python 3.10+; não há dependências pip. O modo instrumentos também funciona abrindo index.html diretamente, sem IA.
 
-## Agentes musicais
+### Ollama
 
-| Agente | Especialidade |
-|---|---|
-| ARIA | Teoria musical |
-| NEXUS | Melodias |
-| PULSE | Ritmos |
-| HARMONIX | Harmonização |
-| ORION | Execução instrumental |
-| MAESTRO | Arranjos |
-| GENESIS | Instrumentos |
-| CRITIC | Avaliação musical |
+Com Ollama instalado e rodando na porta 11434, confira os modelos com `ollama list`. Se necessário, execute `ollama pull qwen3:1.7b`. Na aba Provedores IA, edite o modelo, ative Ollama e teste a conexão. O modelo pequeno pode gerar JSON inválido; tente um pedido menor ou outro modelo instalado.
 
-Todos utilizam o provedor global ativo.
+### Groq
 
-## Editor musical
+No PowerShell, antes de iniciar o servidor:
 
-A IA gera eventos estruturados em JSON contendo BPM, notas MIDI, duração e intensidade. O motor valida os eventos e executa a composição com o instrumento selecionado.
+```powershell
+$env:GROQ_API_KEY = Read-Host 'Chave Groq'
+python server.py
+```
 
-Exemplo de solicitação: *Crie uma melodia futurista em Lá menor, com 100 BPM e acordes sustentados.*
+Ative Groq na aba Provedores, ajuste o modelo conforme os disponíveis na sua conta. A chave fica no ambiente do processo Python, nunca no cadastro do navegador ou no repositório. Não exponha o servidor à rede; ele é um laboratório local.
 
-## Controles
+## Cadastros de IA
 
-Use A, S, D, F, G, H, J e K para tocar. No preset Dó maior, A+D+G forma o acorde de Dó maior. Mantenha as teclas pressionadas para sustentar as notas.
+Provedores: incluir, listar, editar, excluir, ativar e testar. Tipos Ollama e Groq, modelo editável. Um único provedor global, consultado por todos os agentes a cada pedido. Os cadastros e a música atual ficam no localStorage do navegador.
 
-## Tecnologias
+Agentes: ARIA, NEXUS, PULSE, HARMONIX, ORION, MAESTRO, GENESIS e CRITIC, cada qual com avatar emoji, especialidade, prompt e temperatura editáveis. É possível criar e excluir agentes. Não há treinamento de pesos de modelos nem colaboração autônoma entre agentes nesta versão.
 
-HTML, CSS, JavaScript, SVG, Web Audio API, Python e JSON.
+## Neural Music Studio
 
-## Próximas etapas
+Selecione o timbre na aba Instrumentos, abra Music Studio, escolha um agente e descreva a música. Gerar música solicita JSON estruturado ao provedor ativo. A aplicação valida os limites antes de carregar a partitura. Conversar com agente permite pedir explicações e sugestões. A tabela edita batida, notas MIDI separadas por vírgula, duração e intensidade; clique em Salvar edição da tabela. A visualização piano roll é atualizada após salvar. Também é possível editar e aplicar JSON, acrescentar/remover eventos e exportar. Tocar reproduz a tabela no sintetizador escolhido; Parar encerra a execução. Não há geração de áudio cantado, edição de arrastar blocos ou arranjo multifaixa ainda.
 
-- Orquestra multiagentes e editor multifaixa.
-- Mixer, exportação MIDI/WAV e agendamento de áudio preciso.
-- Instrumentos 3D e editor de geometria.
-- Monaco Editor e API de instrumentos.
-- Academia musical adaptativa e jogos de ritmo.
+```json
+{"title":"Aurora", "bpm":100, "events":[{"beat":0,"notes":[60,64,67],"duration":2,"velocity":90}]}
+```
 
-## Validação e limitações
+Batidas começam em zero. A duração está em batidas e a intensidade em 1–127. MIDI 60 é Dó4; 64 Mi4; 67 Sol4. O exemplo sustenta Dó maior por 1,2 segundo. Frequência: 440 × 2^((MIDI−69)/12).
 
-A versão de testes ainda necessita de validação em Windows real e de comunicação efetiva com Ollama/Groq. A orquestra multiagentes, o editor 3D e a edição por arraste no Piano Roll são propostas futuras.
+## Limitações e testes
 
-## Créditos e licença
+Protótipo local. As geometrias são SVG 2D; os avatares são emojis. Reprodução por temporizadores JavaScript, ainda não sample-accurate. Não há persistência em banco de dados ou autenticação. Não envie informações confidenciais nos prompts de provedores remotos. Testes estáticos de JavaScript e Python; conexão real com Ollama/Groq e áudio devem ser validados no ambiente do usuário.
+
+## Créditos
 
 **Walney Moreira Klein — walneyk@hotmail.com**
 
-Projeto original distribuído sob licença MIT. O código do Friday Night Funkin' é referência técnica de arquitetura rítmica; eventuais componentes derivados devem preservar suas respectivas licenças.
+Referência conceitual: Friday Night Funkin' (sincronização e julgamento musical). Este protótipo não importa código nem recursos do Funkin.
 
+Licença MIT — consulte LICENSE.
 
-## Versão experimental 1.0.0
+## Configuração privada (.env)
 
-- Neural Orchestra: melodia, harmonia, baixo e ritmo em faixas independentes.
-- Geração sequencial com NEXUS, HARMONIX, ORION e PULSE usando o provedor ativo.
-- Seis presets procedurais offline, volume, solo, mute, edição JSON por faixa e botão Limpar palco.
-- Exportação JSON para o Music Studio; agendamento multifaixa Web Audio.
-- Preserve o arquivo `.env` privado; o ZIP inclui apenas `.env.example`.
-- Consulte [ideias de composição](docs/PRESETS.md).
+Edite `.env` na raiz, preencha `GROQ_API_KEY` e reinicie o BAT. O servidor carrega o arquivo automaticamente, sem dependências. Variáveis já presentes no ambiente têm prioridade. Configure os modelos pelo CRUD. Porta fixa 8765. O servidor HTTP permite apenas os arquivos públicos da interface. Nunca envie `.env` ao GitHub; use `.env.example`.
 
-Testes locais: validação dos seis presets, rejeição de notas inválidas e sintaxe. Chamadas reais aos provedores e áudio no navegador ainda precisam de testes. Integrações com outros forks são propostas.
+## Versão 1.0.0 experimental
+
+Nova aba Orquestra / Multifaixas: quatro faixas, volume, mute, solo, edição JSON por faixa, seis demos procedurais, presets de prompts, geração sequencial com NEXUS, HARMONIX, ORION e PULSE usando o provedor ativo, importação e exportação JSON. O Music Studio também possui Limpar palco. A reprodução multifaixa usa agendamento Web Audio; os timbres da orquestra são osciladores básicos, separados da fábrica de instrumentos. O pacote não inclui `.env`: preserve o seu ou copie `.env.example`. O BAT inicia o servidor. Execute `node tests/orchestra.test.cjs` para validar as demos. Consulte `docs/PRESETS.md`. Integrações externas ainda são propostas; chamadas reais de IA e áudio exigem teste local.
+
+## Versão 1.1.0 — Biblioteca / Exportação
+
+Abra a Orquestra, carregue uma demo, depois abra Biblioteca / Exportação. Guarde a composição, pesquise pelo título, reabra ou faça backup JSON. Exporte MIDI tipo 1 (480 PPQ), WAV mono PCM 16 bits / 44,1 kHz (até 180 segundos, osciladores básicos da orquestra) ou JSON temporal para futuros adaptadores de jogos. MIDI não carrega os timbres proprietários; notas repetidas sobrepostas podem ser interpretadas diferentemente por DAWs. Use transposição, quantização de 1/4 de batida e humanização de intensidade; desfazer restaura a última transformação enquanto o painel permanece aberto.
+
+O ZIP não contém .env. Preserve o seu. Os testes Node validam os formatos básicos, não a execução em navegador ou DAW.
